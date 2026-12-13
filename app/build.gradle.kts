@@ -36,7 +36,11 @@ val appVersionCode: Int = appVersionName.split(".").let { parts ->
 
 android {
     namespace = "dev.andrii.headroom"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.andrii.headroom"
